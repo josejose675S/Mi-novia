@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi chinita ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg,#19052e,#722b91,#d65baf,#32105c);
+  background-size: 400% 400%;
+  animation: fondo 12s ease infinite;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+@keyframes fondo {
+  0%,100% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+}
+
+header {
+  padding: 65px 18px 35px;
+}
+
+h1 {
+  color: #ffd1ed;
+  font-size: 36px;
+  text-shadow: 0 0 20px #ff80d0;
+}
+
+h2 {
+  color: #ffc2eb;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.seccion {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
+
+.tarjeta {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,200,240,.4);
+  border-radius: 22px;
+  padding: 25px;
+  margin: 25px 0;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(255,100,210,.2);
+}
+
+button {
+  background: linear-gradient(45deg,#ff69b4,#a855f7);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 24px;
+  font-size: 16px;
+  margin: 20px 5px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ff8edb;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid #ffb5e5;
+  box-shadow: 0 0 12px #e879c9;
+  cursor: pointer;
+}
+
+#carta {
+  display: none;
+  padding-top: 20px;
+  animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.corazon {
+  position: fixed;
+  bottom: -30px;
+  color: #ffb5e5;
+  pointer-events: none;
+  animation: subir 7s linear forwards;
+  z-index: 5;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#visor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,0,20,.94);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#visor img {
+  max-width: 95%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+footer {
+  padding: 35px 15px;
+  color: #ffd5f1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Para mi chinita hermosa 💗</h1>
+  <p>Una pequeña parte de todo el amor que siento por ti...</p>
+</header>
+
+<main class="seccion">
+
+  <div class="tarjeta">
+    <h2>Mi niña preciosa 🌹</h2>
+    <p>
+      Desde que llegaste a mi vida,
+      muchas cosas se volvieron más bonitas.
+      No sabes lo feliz que me hace tenerte
+      y poder compartir mis días contigo.
+      <br><br>
+      Eres mi persona favorita y quiero
+      seguir creando recuerdos a tu lado.
+    </p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Nuestros recuerdos 📸❤️</h2>
+    <p>
+      Cada fotografía tiene una historia
+      y cada historia tiene un lugar
+      especial en mi corazón.
+    </p>
+
+    <div class="galeria">
+      <img src="fotos/foto1.jpg" alt="Nuestro recuerdo 1" onclick="verFoto(this)">
+      <img src="fotos/foto2.jpg" alt="Nuestro recuerdo 2" onclick="verFoto(this)">
+      <img src="fotos/foto3.jpg" alt="Nuestro recuerdo 3" onclick="verFoto(this)">
+      <img src="fotos/foto4.jpg" alt="Nuestro recuerdo 4" onclick="verFoto(this)">
+    </div>
+    <p style="margin-top:15px;font-size:13px">
+      Toca cualquier fotografía para verla en grande 💕
+    </p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Si pudiera pedir un deseo... 🌙</h2>
+    <p>
+      Pediría seguir viendo tu sonrisa,
+      escuchar tu voz, abrazarte y disfrutar
+      de todos esos pequeños momentos
+      que hacen tan especial nuestra historia.
+      <br><br>
+      No necesito una historia perfecta,
+      quiero una historia bonita contigo.
+    </p>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Una cartita para ti 💌</h2>
+    <p>Hay algo que quiero decirte...</p>
+
+    <button onclick="abrirCarta()">
+      Abrir mi cartita ❤️
+    </button>
+
+    <div id="carta">
+      <p>
+        Mi chinita, mi flaquita, mi chaparrita:
+        <br><br>
+        Quiero que sepas que eres alguien
+        muy especial para mí.
+        <br><br>
+        Me encanta tenerte en mi vida,
+        compartir risas contigo y guardar
+        cada momento bonito que vivimos.
+        <br><br>
+        No soy perfecto y sé que tengo
+        muchas cosas por mejorar, pero
+        quiero demostrarte con hechos
+        cuánto significas para mí.
+        <br><br>
+        Gracias por existir y por permitirme
+        formar parte de tu historia.
+        <br><br>
+        Si tuviera que elegir nuevamente,
+        volvería a elegirte a ti.
+        <br><br>
+        TE AMO MUCHÍSIMO, MI NIÑA. ❤️
+      </p>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Mi pequeña sorpresa 🥹</h2>
+    <p>
+      Entre tantas estrellas del universo,
+      tú siempre serás mi favorita.
+    </p>
+
+    <button onclick="sorpresa()">
+      Tengo algo que decirte 💗
+    </button>
+
+    <h2 id="final"></h2>
+  </div>
+
+</main>
+
+<div id="visor" onclick="cerrarFoto()">
+  <img id="fotoGrande" src="" alt="Fotografía ampliada">
+</div>
+
+<footer>
+  Hecho con todo mi amor para mi chinita. 💜
+  <br><br>
+  Hoy, mañana y en cada recuerdo. ❤️
+</footer>
+
+<script>
+function abrirCarta() {
+  document.getElementById("carta").style.display = "block";
+}
+
+function sorpresa() {
+  document.getElementById("final").innerHTML =
+    "ERES MI PERSONA FAVORITA. ¡TE AMO, MI CHAPARRITA! 💗🌹";
+}
+
+function verFoto(imagen) {
+  document.getElementById("fotoGrande").src = imagen.src;
+  document.getElementById("visor").style.display = "flex";
+}
+
+function cerrarFoto() {
+  document.getElementById("visor").style.display = "none";
+}
+
+function crearCorazon() {
+  const corazon = document.createElement("div");
+  corazon.className = "corazon";
+  corazon.innerHTML = "♥";
+  corazon.style.left = Math.random()*100+"vw";
+  corazon.style.fontSize = (15+Math.random()*25)+"px";
+  corazon.style.animationDuration = (5+Math.random()*5)+"s";
+  document.body.appendChild(corazon);
+  setTimeout(() => corazon.remove(),10000);
+}
+
+setInterval(crearCorazon,450);
+</script>
+
+</body>
+</html>
